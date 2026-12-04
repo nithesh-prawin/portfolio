@@ -1,0 +1,39 @@
+# Personal documents
+*.pdf
+*.doc
+*.docx
+resume/
+resumes/
+cv/
+private/
+personal/
+_private/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Temporary files
+*.log
+*.tmp
+*.bak
+*.swp
+*~
+
+# Dependencies and caches
+node_modules/
+.cache/
+dist/
+coverage/
+
+# Source artwork / backups not required for the deployed site
+portrait-original.png
