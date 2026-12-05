@@ -250,37 +250,28 @@ a {
   flex-direction: column;
 }
 
-/* Contact row with outlined pills */
+/* Contact line — plain inline links, no chip chrome */
 .contact-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 24px;
-}
-
-.contact-pill {
-  display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 7px 14px;
-  background: transparent;
-  border: 1px solid var(--line-2);
+  gap: 6px 22px;
+  margin-bottom: 24px;
+  font-size: 0.9375rem;
+}
+
+.contact-link {
   color: var(--ink);
-  font-family: var(--mono);
-  font-size: 0.8125rem;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  transition: border-color 140ms var(--ease), color 140ms var(--ease), background 140ms var(--ease);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  text-decoration-color: color-mix(in srgb, var(--ink) 30%, transparent);
+  transition: color 140ms var(--ease), text-decoration-color 140ms var(--ease);
 }
 
-.contact-pill:hover {
-  background: var(--paper);
-  border-color: var(--accent);
+.contact-link:hover {
   color: var(--accent);
-}
-
-.contact-pill svg {
-  flex-shrink: 0;
+  text-decoration-color: var(--accent);
 }
 
 /* Main headline */
@@ -315,14 +306,6 @@ a {
 .points li:hover {
   background: var(--paper);
   border-color: var(--accent);
-}
-
-.points .tile-idx {
-  font-family: var(--mono);
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--accent);
-  letter-spacing: 0.02em;
 }
 
 .points .tile-title {
@@ -587,22 +570,13 @@ a {
 .note:nth-child(4) { --note: var(--note-4); }
 .note:nth-child(5) { --note: var(--note-5); }
 
-.note-eyebrow {
-  display: block;
-  font-family: var(--mono);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  color: var(--ink-2);
-}
-
 .note-title {
   font-size: 1.1875rem;
   font-weight: 600;
   line-height: 1.2;
   letter-spacing: -0.02em;
   color: var(--ink);
-  margin: 8px 0 8px;
+  margin: 0 0 8px;
 }
 
 .note-desc {
@@ -987,7 +961,9 @@ a {
     max-width: 420px;
   }
 
-  .contact-pill {
+  .contact-link {
+    display: inline-flex;
+    align-items: center;
     min-height: 44px;
   }
 
@@ -1070,12 +1046,7 @@ a {
 
 @media (max-width: 480px) {
   .contact-row {
-    flex-direction: column;
     width: 100%;
-    max-width: 420px;
-  }
-
-  .contact-pill {
     justify-content: center;
   }
 }

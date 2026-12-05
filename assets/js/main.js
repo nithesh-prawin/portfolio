@@ -57,7 +57,7 @@
   els.forEach(function (e) { io.observe(e); });
 
   /* Spine rail follows scroll progress through the timeline */
-  var timeline = document.querySelector('#journey .timeline');
+  var timeline = document.querySelector('#experience .timeline');
 
   function updateSpine() {
     if (!timeline || reduceMotion) return;

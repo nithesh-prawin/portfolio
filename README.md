@@ -42,7 +42,7 @@ python3 -m http.server 8000
 ## Updating content
 
 - **Text, links, sections** — edit `index.html`. Sections are ordered: hero,
-  `#journey` (timeline), `#stack` (sticky notes), `#hello` (closing note).
+  `#experience` (timeline), `#skill` (sticky notes), `#hello` (closing note).
   Nav links live in `<header class="site-nav">`; if you add or remove a section,
   update the matching `<a class="nav-link">`.
 - **Colours, spacing, type** — edit the tokens in `:root` at the top of
