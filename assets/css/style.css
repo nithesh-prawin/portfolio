@@ -8,7 +8,7 @@
   --ink-2: #1f3448;
   --paper: #fbfdff;
   --canvas: #e9f1f7;
-  --mute: #5f7b93;
+  --mute: #526d86;
   --line: rgba(25, 60, 90, 0.10);
   --line-2: rgba(25, 60, 90, 0.22);
   --accent: #0e63b6;
@@ -34,6 +34,7 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 72px;
+  color-scheme: light;
 }
 
 body {
@@ -44,7 +45,54 @@ body {
   line-height: 1.5;
   letter-spacing: -0.005em;
   -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
   min-height: 100vh;
+}
+
+/* Keyboard: visible focus ring that the sticky bar never covers */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--paper);
+}
+
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 16px;
+  z-index: 100;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 16px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  transform: translateY(-200%);
+  transition: transform 180ms var(--ease);
+}
+
+.skip-link:focus-visible {
+  transform: none;
+  outline-color: var(--paper);
+  outline-offset: -6px;
+}
+
+/* The skip-link target is a container, not a control: ring on the whole page is noise */
+#main:focus-visible {
+  outline: none;
+}
+
+a,
+button {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: color-mix(in srgb, var(--accent) 14%, transparent);
 }
 
 a {
@@ -113,7 +161,7 @@ a {
   font-family: var(--mono);
   font-size: 0.8125rem;
   font-weight: 500;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.01em;
   color: var(--mute);
   padding: 4px 8px;
   transition: color 120ms var(--ease);
@@ -188,9 +236,12 @@ a {
   font-family: var(--mono);
   font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
   white-space: nowrap;
+}
+
+.hero-photo picture {
+  display: block;
 }
 
 /* Copy block */
@@ -268,11 +319,10 @@ a {
 
 .points .tile-idx {
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-weight: 600;
   color: var(--accent);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
 }
 
 .points .tile-title {
@@ -341,16 +391,6 @@ a {
   margin-bottom: 36px;
 }
 
-.section-kicker {
-  font-family: var(--mono);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 8px;
-}
-
 .section-h2 {
   font-size: clamp(2rem, 4vw, 3rem);
   font-weight: 600;
@@ -365,6 +405,13 @@ a {
   color: var(--mute);
   max-width: 58ch;
   line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.h1,
+.section-h2,
+.hello-lede {
+  text-wrap: balance;
 }
 
 /* Timeline: vertical spine rail */
@@ -433,8 +480,7 @@ a {
   font-size: 0.75rem;
   font-weight: 600;
   color: var(--accent);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
 }
 
 .timeline-title-row {
@@ -488,6 +534,7 @@ a {
   font-size: 0.8125rem;
   font-weight: 600;
   color: var(--accent);
+  font-variant-numeric: tabular-nums;
 }
 
 .timeline-metric-item span {
@@ -543,10 +590,9 @@ a {
 .note-eyebrow {
   display: block;
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
   color: var(--ink-2);
 }
 
@@ -667,7 +713,7 @@ a {
 
 .hello-quote::after {
   content: "\201D";
-  margin-top: 10px;
+  margin-top: 18px;
 }
 
 .hello-lede {
@@ -688,6 +734,7 @@ a {
   max-width: 46ch;
   margin-left: auto;
   margin-right: auto;
+  text-wrap: pretty;
 }
 
 .hello-body + .hello-body {
@@ -733,6 +780,9 @@ a {
 
 .site-footer a {
   color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
 }
 
 .site-footer a:hover {
@@ -895,6 +945,9 @@ a {
   .nav-link {
     font-size: 0.75rem;
     padding: 4px 5px;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
   }
 
   .hero {
@@ -930,6 +983,12 @@ a {
   .contact-row {
     justify-content: center;
     margin-bottom: 20px;
+    width: 100%;
+    max-width: 420px;
+  }
+
+  .contact-pill {
+    min-height: 44px;
   }
 
   .h1 {
@@ -974,15 +1033,19 @@ a {
     padding: 28px 20px 40px;
   }
 
+  .site-footer a {
+    min-height: 44px;
+  }
+
   .btn {
     width: 100%;
-    max-width: 320px;
+    max-width: 420px;
     justify-content: center;
   }
 
   .ctas {
     width: 100%;
-    max-width: 320px;
+    max-width: 420px;
   }
 
   .btn-linkedin {
@@ -1009,7 +1072,7 @@ a {
   .contact-row {
     flex-direction: column;
     width: 100%;
-    max-width: 320px;
+    max-width: 420px;
   }
 
   .contact-pill {

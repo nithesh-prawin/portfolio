@@ -28,6 +28,8 @@ Thumbs.db
 *.bak
 *.swp
 *~
+verify-*.png
+shot-*.png
 
 # Dependencies and caches
 node_modules/
