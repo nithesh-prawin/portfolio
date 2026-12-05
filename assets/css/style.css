@@ -157,6 +157,32 @@ a {
   margin-left: auto;
 }
 
+/* Monogram mark, matches the favicon */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  padding: 9px;
+  margin: -9px;
+  color: var(--ink);
+  transition: color 160ms var(--ease);
+}
+
+.brand-mark {
+  display: block;
+}
+
+.brand-bg {
+  fill: currentColor;
+}
+
+.brand-fg {
+  fill: var(--paper);
+}
+
+.brand:hover {
+  color: var(--accent);
+}
+
 .nav-link {
   font-family: var(--mono);
   font-size: 0.8125rem;
@@ -261,17 +287,13 @@ a {
 }
 
 .contact-link {
-  color: var(--ink);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
-  text-decoration-color: color-mix(in srgb, var(--ink) 30%, transparent);
-  transition: color 140ms var(--ease), text-decoration-color 140ms var(--ease);
+  color: var(--accent);
+  text-decoration: none;
+  transition: color 140ms var(--ease);
 }
 
 .contact-link:hover {
-  color: var(--accent);
-  text-decoration-color: var(--accent);
+  color: var(--accent-hover);
 }
 
 /* Main headline */
