@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panel test — Nitheshprawin P</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fbfdff">
+<link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0f1b26;
+  --ink-2: #1f3448;
+  --paper: #fbfdff;
+  --mute: #526d86;
+  --line: rgba(25, 60, 90, 0.10);
+  --line-2: rgba(25, 60, 90, 0.22);
+  --accent: #0e63b6;
+  --accent-hover: #0b4f92;
+  --sans: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { color-scheme: light; }
+
+body {
+  min-height: 100dvh;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* dotted canvas */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(circle, var(--line-2) 1.25px, transparent 1.25px);
+  background-size: 24px 24px;
+  background-position: center top;
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, #000 45%, transparent 100%);
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, #000 45%, transparent 100%);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+::selection { background: var(--accent); color: var(--paper); }
+
+a, button { touch-action: manipulation; -webkit-tap-highlight-color: color-mix(in srgb, var(--accent) 14%, transparent); }
+
+/* Stage: the middle band stays put, no page scroll */
+.stage {
+  width: min(1100px, 92vw);
+  height: min(780px, 90dvh);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.panel {
+  width: 100%;
+  border-top: 1px solid var(--line-2);
+  border-bottom: 1px solid var(--line-2);
+}
+
+.tabs {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  padding: 22px 0 20px;
+}
+
+.tab {
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  padding: 8px 20px;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--mute);
+  cursor: pointer;
+  transition: color 140ms var(--ease), border-color 140ms var(--ease),
+              background-color 140ms var(--ease);
+}
+
+.tab:hover { color: var(--ink); border-color: var(--ink); }
+
+.tab[aria-selected="true"] {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 7%, transparent);
+}
+
+.views {
+  display: grid;
+  grid-template-rows: 1fr;
+  height: clamp(336px, 40vh, 390px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 2px 2px 10px;
+  scrollbar-width: thin;
+}
+
+.view:focus-visible { outline-offset: -2px; }
+
+.view[hidden] { display: none; }
+
+.view { animation: view-in 180ms var(--ease) both; }
+
+@keyframes view-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Experience rows */
+.role {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 16px 0;
+  border-top: 1px dashed var(--line-2);
+}
+
+.role:first-child { border-top: 0; padding-top: 6px; }
+
+.role-meta {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--accent);
+}
+
+.role-title {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.role-title .role-name {
+  color: var(--mute);
+  font-weight: 400;
+}
+
+.metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  font-size: 0.8125rem;
+  color: var(--mute);
+  font-variant-numeric: tabular-nums;
+}
+
+.metrics b { color: var(--ink); font-weight: 600; }
+
+/* Skill cards */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px;
+  border: 1px solid var(--line-2);
+}
+
+.card h3 {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.card ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.card li {
+  font-size: 0.6875rem;
+  padding: 2px 7px;
+  border: 1px solid var(--line);
+  color: var(--ink-2);
+}
+
+/* Projects */
+.soon {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+
+.soon p {
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--mute);
+}
+
+@media (max-width: 720px) {
+  .stage { width: 100%; height: 100dvh; padding: 0 20px; }
+  .panel { border-top: 0; border-bottom: 0; }
+  .views { height: calc(100dvh - 170px); }
+  .cards { grid-template-columns: 1fr; gap: 10px; }
+  .card { padding: 12px 14px; }
+  .tabs { gap: 8px; padding: 16px 0; }
+  .tab { font-size: 0.875rem; padding: 7px 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .view { animation: none; }
+}
+</style>
+</head>
+<body>
+
+<main class="stage">
+  <h1 class="sr-only">Nitheshprawin P — Product Analyst</h1>
+  <div class="panel">
+    <div class="tabs" role="tablist" aria-label="Portfolio sections">
+      <button class="tab" id="tab-experience" type="button" role="tab"
+              aria-selected="true" aria-controls="panel-experience" tabindex="0">Experience</button>
+      <button class="tab" id="tab-skill" type="button" role="tab"
+              aria-selected="false" aria-controls="panel-skill" tabindex="-1">Skill</button>
+      <button class="tab" id="tab-projects" type="button" role="tab"
+              aria-selected="false" aria-controls="panel-projects" tabindex="-1">Projects</button>
+    </div>
+
+    <div class="views">
+
+      <section class="view" id="panel-experience" role="tabpanel"
+               aria-labelledby="tab-experience" tabindex="0">
+        <article class="role">
+          <p class="role-meta">Apr 2025 — Present · Bangalore</p>
+          <h2 class="role-title"><span translate="no">Cashfree Payments</span> <span class="role-name">· Product Analyst</span></h2>
+          <p class="metrics">
+            <span><b>₹24L+</b> incremental annual revenue</span>
+            <span><b>38% → 57%</b> onboarding conversion</span>
+            <span><b>50+</b> sub-products managed</span>
+          </p>
+        </article>
+
+        <article class="role">
+          <p class="role-meta">Feb 2023 — Mar 2025 · Bangalore</p>
+          <h2 class="role-title"><span translate="no">Next Growth Labs</span> <span class="role-name">· Data Analyst</span></h2>
+          <p class="metrics">
+            <span><b>53%</b> reduction in reporting effort</span>
+            <span><b>6% → 32%</b> organic traffic share</span>
+            <span><b>Multi-client</b> digital strategy lead</span>
+          </p>
+        </article>
+
+        <article class="role">
+          <p class="role-meta">Aug 2021 — Jul 2022 · Chennai</p>
+          <h2 class="role-title"><span translate="no">Predigle</span> <span class="role-name">· Intern</span></h2>
+          <p class="metrics">
+            <span>Pattern segmentation</span>
+            <span>Web scraping</span>
+            <span>Dataset development</span>
+          </p>
+        </article>
+      </section>
+
+      <section class="view" id="panel-skill" role="tabpanel"
+               aria-labelledby="tab-skill" tabindex="0" hidden>
+        <div class="cards">
+          <article class="card">
+            <h3>Data Analysis</h3>
+            <ul translate="no">
+              <li>SQL</li><li>Python</li><li>Pandas</li>
+              <li>Exploratory Data Analysis</li><li>Data Visualisation</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Product &amp; Decision Analytics</h3>
+            <ul translate="no">
+              <li>Product Analytics</li><li>Funnel Analysis</li><li>Cohort Analysis</li>
+              <li>Experimentation</li><li>Statistical Analysis</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Applied Data Science</h3>
+            <ul translate="no">
+              <li>Machine Learning</li><li>Classification</li><li>Feature Engineering</li>
+              <li>Model Evaluation</li><li>Graph Analytics</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Analytics Engineering &amp; AI</h3>
+            <ul translate="no">
+              <li>REST APIs</li><li>Python Automation</li><li>LLM Workflows</li>
+              <li>Agentic AI</li><li>Docker</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Business Intelligence</h3>
+            <ul translate="no">
+              <li>Dashboarding</li><li>Data Storytelling</li>
+              <li>Stakeholder Management</li><li>Reporting</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="panel-projects" role="tabpanel"
+               aria-labelledby="tab-projects" tabindex="0" hidden>
+        <div class="soon">
+          <p>Coming soon…</p>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</main>
+
+<script>
+(function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('[role="tabpanel"]'));
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function panelFor(tab) {
+    return document.getElementById(tab.getAttribute('aria-controls'));
+  }
+
+  function activate(tab, updateUrl) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      panelFor(t).hidden = !on;
+    });
+    if (updateUrl) {
+      history.pushState({ tab: tab.id }, '', '#' + tab.id.replace('tab-', ''));
+    }
+  }
+
+  function tabFromHash() {
+    var id = location.hash.replace('#', '');
+    return id ? document.getElementById('tab-' + id) : null;
+  }
+
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener('click', function () { activate(tab, true); });
+
+    tab.addEventListener('keydown', function (e) {
+      var next = null;
+      if (e.key === 'ArrowRight') next = tabs[(i + 1) % tabs.length];
+      else if (e.key === 'ArrowLeft') next = tabs[(i - 1 + tabs.length) % tabs.length];
+      else if (e.key === 'Home') next = tabs[0];
+      else if (e.key === 'End') next = tabs[tabs.length - 1];
+      if (next) {
+        e.preventDefault();
+        activate(next, true);
+        next.focus();
+      }
+    });
+  });
+
+  var initial = tabFromHash();
+  if (initial) activate(initial, false);
+
+  window.addEventListener('popstate', function () {
+    var tab = tabFromHash();
+    if (tab) activate(tab, false);
+  });
+})();
+</script>
+</body>
+</html>
