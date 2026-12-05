@@ -369,24 +369,6 @@ a {
   border-color: var(--accent-hover);
 }
 
-.btn-arrow {
-  display: inline-block;
-  transition: transform 220ms var(--ease);
-}
-
-.btn:hover .btn-arrow {
-  transform: translateX(4px);
-}
-
-/* CTA switches destination by device: LinkedIn on desktop, dial pad on phones */
-.btn-call {
-  display: none;
-}
-
-.btn-call svg {
-  flex-shrink: 0;
-}
-
 /* Section styling */
 .section {
   padding: 64px 0 80px;
@@ -1045,14 +1027,6 @@ a {
   .ctas {
     width: 100%;
     max-width: 420px;
-  }
-
-  .btn-linkedin {
-    display: none;
-  }
-
-  .btn-call {
-    display: inline-flex;
   }
 }
 
